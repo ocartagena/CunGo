@@ -18,7 +18,7 @@ defineProps<{
                     Rutas disponibles
                 </h1>
                 <p class="text-muted-color">
-                    Todas las rutas que conoces en busbox.
+                    Todas las rutas que conoces en CunGo.
                 </p>
             </header>
 

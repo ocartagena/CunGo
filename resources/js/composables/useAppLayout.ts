@@ -1,6 +1,6 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { usePage, useForm } from '@inertiajs/vue3'
-import { LayoutGrid, House, Info, Settings, LogOut, ExternalLink, FileSearch, FolderGit2 } from '@lucide/vue'
+import { LayoutGrid, House, Map, MapPinned, Search, Settings, LogOut } from '@lucide/vue'
 import { MenuItem } from '@/types'
 import { route } from '@/utils/route'
 
@@ -12,10 +12,31 @@ export function useAppLayout() {
     const menuItems = computed<MenuItem[]>(() => [
         {
             key: 'home',
-            label: 'Home',
+            label: 'Inicio',
             lucideIcon: House,
             route: '/',
             active: currentRoute.value == 'welcome',
+        },
+        {
+            key: 'search',
+            label: 'Buscar',
+            lucideIcon: Search,
+            route: route('transit.home'),
+            active: currentRoute.value == 'transit.home',
+        },
+        {
+            key: 'routes',
+            label: 'Rutas',
+            lucideIcon: Map,
+            route: route('transit.routes'),
+            active: currentRoute.value == 'transit.routes' || currentRoute.value == 'transit.routes.show',
+        },
+        {
+            key: 'map',
+            label: 'Mapa',
+            lucideIcon: MapPinned,
+            route: route('transit.map'),
+            active: currentRoute.value == 'transit.map',
         },
         {
             key: 'dashboard',
@@ -23,41 +44,6 @@ export function useAppLayout() {
             lucideIcon: LayoutGrid,
             route: route('dashboard'),
             active: currentRoute.value == 'dashboard',
-        },
-        {
-            key: 'resources',
-            label: 'Resources',
-            lucideIcon: Info,
-            items: [
-                {
-                    key: 'resources-laravel',
-                    label: 'Laravel Docs',
-                    url: 'https://laravel.com/docs/master',
-                    target: '_blank',
-                    lucideIcon: ExternalLink,
-                },
-                {
-                    key: 'resources-primevue',
-                    label: 'PrimeVue Docs',
-                    url: 'https://primevue.org/',
-                    target: '_blank',
-                    lucideIcon: ExternalLink,
-                },
-                {
-                    key: 'resources-starter-docs',
-                    label: 'Starter Kit Docs',
-                    url: 'https://connorabbas.github.io/laravel-primevue-starter-kit-docs/',
-                    target: '_blank',
-                    lucideIcon: FileSearch,
-                },
-                {
-                    key: 'resources-starter-repo',
-                    label: 'Starter Kit Repo',
-                    url: 'https://github.com/connorabbas/laravel-primevue-starter-kit',
-                    target: '_blank',
-                    lucideIcon: FolderGit2,
-                },
-            ],
         },
     ])
 

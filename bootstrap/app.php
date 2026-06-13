@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Trust reverse-proxy headers (e.g. ngrok's X-Forwarded-Proto) so HTTPS is
+        // detected behind a proxy and assets are generated over https, avoiding
+        // mixed-content errors. Restrict the proxy list in production if needed.
+        $middleware->trustProxies(at: '*');
+
         $middleware->encryptCookies(except: ['colorScheme']);
         $middleware->web(
             append: [
